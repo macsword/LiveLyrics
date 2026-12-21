@@ -1,0 +1,125 @@
+name: LiveLyrics
+options:
+  bundleIdPrefix: com.macsword
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "2"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+targets:
+  LiveLyrics:
+    type: application
+    platform: macOS
+    sources:
+      - path: LiveLyrics
+    info:
+      path: LiveLyrics/Info.plist
+      properties:
+        CFBundleDisplayName: Live Lyrics
+        CFBundleName: Live Lyrics
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        NSHighResolutionCapable: true
+        NSAppleEventsUsageDescription: Live Lyrics reads the song Apple Music is playing so it can show lyrics in time with the music.
+        LSApplicationCategoryType: public.app-category.music
+    settings:
+      base:
+        PRODUCT_NAME: LiveLyrics
+        PRODUCT_BUNDLE_IDENTIFIER: com.macsword.livelyrics
+        PRODUCT_MODULE_NAME: LiveLyrics
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: LiveLyrics/LiveLyrics.entitlements
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "Apple Development"
+        DEVELOPMENT_TEAM: 6YX85GB84K
+        ENABLE_DEBUG_DYLIB: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+    dependencies:
+      - sdk: AppKit.framework
+      - sdk: SwiftUI.framework
+      - sdk: ScriptingBridge.framework
+      - sdk: WidgetKit.framework
+      - target: LiveLyricsWidget
+        embed: true
+        codeSign: true
+
+  LiveLyricsWidget:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: LiveLyricsWidget
+      - path: LiveLyrics/WidgetSnapshot.swift
+      - path: LiveLyrics/LyricsModel.swift
+      - path: LiveLyrics/ScrollingLyrics.swift
+    info:
+      path: LiveLyricsWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Live Lyrics
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_NAME: LiveLyricsWidget
+        PRODUCT_BUNDLE_IDENTIFIER: com.macsword.livelyrics.widget
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: LiveLyricsWidget/LiveLyricsWidget.entitlements
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "Apple Development"
+        DEVELOPMENT_TEAM: 6YX85GB84K
+        ENABLE_DEBUG_DYLIB: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks"
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+      - sdk: AppIntents.framework
+
+  LiveLyricsTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: LiveLyricsTests
+      - path: LiveLyrics/LyricsModel.swift
+      - path: LiveLyrics/LyricsClient.swift
+      - path: LiveLyrics/AppleLyrics.swift
+      - path: LiveLyrics/WidgetSnapshot.swift
+      - path: LiveLyrics/ScrollingLyrics.swift
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.macsword.livelyrics.tests
+        CODE_SIGN_STYLE: Automatic
+
+schemes:
+  LiveLyrics:
+    build:
+      targets:
+        LiveLyrics: all
+        LiveLyricsWidget: all
+        LiveLyricsTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - LiveLyricsTests
+    archive:
+      config: Release
