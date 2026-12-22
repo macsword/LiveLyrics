@@ -38,6 +38,12 @@ struct WidgetView: View {
     private var background: some View {
         RoundedRectangle(cornerRadius: 22, style: .continuous)
             .fill(.ultraThinMaterial)
+            .overlay {
+                if let palette = model.artworkPalette {
+                    RoundedRectangle(cornerRadius: 22, style: .continuous)
+                        .fill(palette.color)
+                }
+            }
             .overlay(
                 RoundedRectangle(cornerRadius: 22, style: .continuous)
                     .strokeBorder(Color.white.opacity(0.22), lineWidth: 1)

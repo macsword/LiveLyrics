@@ -3,6 +3,7 @@ import Foundation
 struct CatalogMatch {
     var songID: String
     var artworkURL: URL?
+    var backgroundHex: String?
     var document: LyricDocument?
 }
 
@@ -64,7 +65,12 @@ enum AppleCatalog {
               let songID = best["id"] as? String,
               let attributes = best["attributes"] as? [String: Any] else { return nil }
 
-        var match = CatalogMatch(songID: songID, artworkURL: artworkURL(from: attributes), document: nil)
+        var match = CatalogMatch(
+            songID: songID,
+            artworkURL: artworkURL(from: attributes),
+            backgroundHex: artworkBackgroundHex(from: attributes),
+            document: nil
+        )
         if let document = await lyrics(songID: songID, storefront: storefront, token: token) {
             match.document = document
         } else if let cached = AppleMusicCache.lyrics(songID: songID, title: query.title) {
@@ -86,6 +92,13 @@ enum AppleCatalog {
             }
         }
         return nil
+    }
+
+    static func artworkBackgroundHex(from attributes: [String: Any]) -> String? {
+        guard let artwork = attributes["artwork"] as? [String: Any] else { return nil }
+        let hex = (artwork["bgColor"] as? String) ?? (artwork["backgroundColor"] as? String)
+        guard let hex, !hex.isEmpty else { return nil }
+        return hex
     }
 
     static func artworkURL(from attributes: [String: Any]) -> URL? {

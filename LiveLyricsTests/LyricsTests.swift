@@ -1,3 +1,4 @@
+import AppKit
 import XCTest
 
 final class LyricsTests: XCTestCase {
@@ -90,6 +91,80 @@ final class LyricsTests: XCTestCase {
         XCTAssertEqual(document?.lines.first?.time, 2)
         let artwork = AppleCatalog.artworkURL(from: ["artwork": ["url": "https://example.com/{w}x{h}bb.jpg"]])
         XCTAssertEqual(artwork?.absoluteString, "https://example.com/320x320bb.jpg")
+        XCTAssertEqual(
+            AppleCatalog.artworkBackgroundHex(from: ["artwork": ["url": "https://example.com/{w}x{h}bb.jpg", "bgColor": "1A3344"]]),
+            "1A3344"
+        )
+    }
+
+    func testArtworkPaletteParsesHexAndDarkensABrightSample() {
+        let hex = ArtworkColor.parseHex("#336699")
+        XCTAssertEqual(hex?.red ?? 0, 0x33 / 255, accuracy: 0.001)
+        XCTAssertEqual(hex?.green ?? 0, 0x66 / 255, accuracy: 0.001)
+        XCTAssertEqual(hex?.blue ?? 0, 0x99 / 255, accuracy: 0.001)
+        XCTAssertNil(ArtworkColor.parseHex("xyz"))
+
+        let navy = ArtworkColor.palette(hex: "1A3344")
+        XCTAssertNotNil(navy)
+        XCTAssertGreaterThan(navy!.blue, navy!.red)
+        XCTAssertGreaterThan(navy!.luminance, 0.08)
+
+        let magenta = ArtworkColor.palette(hex: "C026D3")
+        XCTAssertGreaterThan(magenta!.red, magenta!.green)
+        XCTAssertGreaterThan(magenta!.blue, magenta!.green)
+        XCTAssertGreaterThan(magenta!.luminance, 0.08)
+
+        let sampled = ArtworkColor.palette(from: solidImage(red: 1, green: 0, blue: 0.4))
+        XCTAssertNotNil(sampled)
+        XCTAssertGreaterThan(sampled!.red, sampled!.green)
+        XCTAssertGreaterThan(sampled!.red, sampled!.blue)
+    }
+
+    func testWidgetSnapshotKeepsArtworkBackgroundOnFrames() {
+        let start = Date(timeIntervalSince1970: 10_000)
+        let palette = ArtworkPalette(red: 0.1, green: 0.2, blue: 0.3)
+        let snapshot = WidgetSnapshot(
+            title: "Song",
+            subtitle: "Artist",
+            artworkJPEG: nil,
+            artworkBackground: palette,
+            lines: [WidgetLyricLine(time: 0, text: "Hello")],
+            isSynced: true,
+            note: nil,
+            position: 0,
+            capturedAt: start,
+            rate: 0,
+            duration: 10
+        )
+        XCTAssertEqual(snapshot.frames(startingAt: start).first?.artworkBackground, palette)
+
+        let data = Data(#"{"title":"Song","subtitle":"Artist","lines":[],"isSynced":false,"position":0,"capturedAt":0,"rate":0,"duration":0}"#.utf8)
+        let decoded = try? JSONDecoder().decode(WidgetSnapshot.self, from: data)
+        XCTAssertNil(decoded?.artworkBackground)
+    }
+
+    private func solidImage(red: Double, green: Double, blue: Double) -> NSImage {
+        let side = 16
+        let rep = NSBitmapImageRep(
+            bitmapDataPlanes: nil,
+            pixelsWide: side,
+            pixelsHigh: side,
+            bitsPerSample: 8,
+            samplesPerPixel: 4,
+            hasAlpha: true,
+            isPlanar: false,
+            colorSpaceName: .calibratedRGB,
+            bytesPerRow: 0,
+            bitsPerPixel: 0
+        )!
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+        NSColor(srgbRed: red, green: green, blue: blue, alpha: 1).setFill()
+        NSRect(x: 0, y: 0, width: side, height: side).fill()
+        NSGraphicsContext.restoreGraphicsState()
+        let image = NSImage(size: NSSize(width: side, height: side))
+        image.addRepresentation(rep)
+        return image
     }
 
     func testLongLyricLineWrapsInsteadOfStayingOnOneLine() {

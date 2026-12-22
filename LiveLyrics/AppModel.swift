@@ -7,6 +7,7 @@ final class AppModel: ObservableObject {
     @Published var nowPlaying: NowPlaying?
     @Published var clock = PlaybackClock(position: 0, capturedAt: Date(), rate: 0)
     @Published var artwork: NSImage?
+    @Published var artworkPalette: ArtworkPalette?
     @Published var lyricsState: LyricsLoadState = .idle
     @Published var permissionDenied = false
     @Published var panelVisible: Bool {
@@ -76,6 +77,7 @@ final class AppModel: ObservableObject {
             if nowPlaying != nil {
                 nowPlaying = nil
                 artwork = nil
+                artworkPalette = nil
                 lyricsState = .idle
                 clock.rate = 0
                 loadedIdentity = nil
@@ -93,6 +95,7 @@ final class AppModel: ObservableObject {
         )
         if changed {
             artwork = nil
+            artworkPalette = nil
             lyricsState = .loading
             loadedIdentity = snapshot.identity
             loadSong(snapshot)
@@ -162,12 +165,16 @@ final class AppModel: ObservableObject {
             if localArtwork == nil, let url = catalog?.artworkURL, let data = await AppleCatalog.imageData(from: url) {
                 downloaded = NSImage(data: data)
             }
+            let image = localArtwork ?? downloaded
+            let palette = image.flatMap(ArtworkColor.palette(from:))
+                ?? catalog?.backgroundHex.flatMap(ArtworkColor.palette(hex:))
 
             guard !Task.isCancelled else { return }
             await MainActor.run {
                 guard let self, self.nowPlaying?.identity == identity else { return }
-                self.artwork = localArtwork ?? downloaded
+                self.artwork = image
                 self.lyricsState = state
+                self.artworkPalette = palette
                 self.loadedIdentity = identity
                 self.publishWidget(force: true)
             }
@@ -241,6 +248,7 @@ final class AppModel: ObservableObject {
             title: song.title,
             subtitle: subtitle,
             artworkJPEG: artwork.flatMap(Self.jpegData),
+            artworkBackground: artworkPalette,
             lines: lines,
             isSynced: isSynced,
             note: note,
@@ -262,6 +270,7 @@ final class AppModel: ObservableObject {
             String(lineCount),
             String(format: "%.1f", first),
             snapshot.note ?? "",
+            snapshot.artworkBackground.map { String(format: "%.2f,%.2f,%.2f", $0.red, $0.green, $0.blue) } ?? "",
         ].joined(separator: "|")
     }
 

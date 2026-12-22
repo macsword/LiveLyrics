@@ -12,18 +12,20 @@
 		09B6859EEC1F9B68F17C94FB /* ScriptingBridge.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 720FCF9A3D7BBBCA89E7A5DA /* ScriptingBridge.framework */; };
 		1728ADBB0C1138B898844D2B /* LyricsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21993F332DD7724DE845DB5D /* LyricsModel.swift */; };
 		287379235277275B98257A8D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5D073F4607DEB999947C790F /* Assets.xcassets */; };
+		3E3B7FBF2F58A1C3DFC53098 /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 26DF0A51F2DF09D47026B37D /* AppIntents.framework */; };
 		4912FF3A54C48A39170DAE5B /* AppleLyrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FD59ACA49D97146361A6B58 /* AppleLyrics.swift */; };
 		566467D2D228AFCB0EEF7384 /* LiveLyricsWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DE45D346F1E8B211CF7BE9CE /* LiveLyricsWidget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		56D8311C110E94C99899FAD7 /* ArtworkColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 265E1331A96C2176903D9E7E /* ArtworkColor.swift */; };
 		56EEE7509F23435DD3D5ED2E /* LiveLyricsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AAC80584FAF84E733812785 /* LiveLyricsWidget.swift */; };
 		6056BFC366194E77720D1575 /* LiveLyricsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93541D08153A3594BFF02ACA /* LiveLyricsApp.swift */; };
 		6264297D6A835473EA1E6D71 /* ScrollingLyrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F138129608D83248912F5B /* ScrollingLyrics.swift */; };
 		719A5AD0357E59FC98B00487 /* AppleLyrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FD59ACA49D97146361A6B58 /* AppleLyrics.swift */; };
 		77BFF5FBFC6294C154408978 /* LyricsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDF44FFF68CA2C11ED614FA /* LyricsTests.swift */; };
+		7CABCA0FD380580AC7FA52C0 /* ArtworkColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 265E1331A96C2176903D9E7E /* ArtworkColor.swift */; };
 		7DBF76BEB56D3EA378136F8A /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4FECEB91700F759FD2B9603 /* AppModel.swift */; };
 		85EB9D94EB203518819C837D /* LyricsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21993F332DD7724DE845DB5D /* LyricsModel.swift */; };
 		97D4A3D7BBB61A7B637A75BD /* LyricsClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11227A989E30FF0CB91E826 /* LyricsClient.swift */; };
 		9F8C4666AD9F3075CC022FC3 /* ScrollingLyrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F138129608D83248912F5B /* ScrollingLyrics.swift */; };
-		B8E41C72A90F4D6B91C3E7A2 /* ScrollingLyrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F138129608D83248912F5B /* ScrollingLyrics.swift */; };
 		BA2576E7E0B4064DB8EDCD97 /* MusicBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CB2FE68C31BF28FAF3ADCBB /* MusicBridge.swift */; };
 		BDBD804C64EB8C1CB71F5CCD /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC5B220990042C2A7A591019 /* WidgetSnapshot.swift */; };
 		C3DB056498E0F82D94C9A2DF /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC5B220990042C2A7A591019 /* WidgetSnapshot.swift */; };
@@ -32,6 +34,7 @@
 		DDCBC0EDB6E837FC7518BD0A /* WidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7561562E598056CF70EA3363 /* WidgetView.swift */; };
 		E17E4E1AC9A44F5AA60D056F /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D2EC9D89CABF3EC1BEF53A1E /* SwiftUI.framework */; };
 		E612816895782FE578C65655 /* LyricsClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11227A989E30FF0CB91E826 /* LyricsClient.swift */; };
+		EBA3767FA42086CDC7B829DC /* ScrollingLyrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F138129608D83248912F5B /* ScrollingLyrics.swift */; };
 		ED06CAFC2D945F3A3F132FA8 /* WidgetPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDB6A8A92CDC90ADE54C24B /* WidgetPanel.swift */; };
 		EE5A480F34D61B3F2AFC0771 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC5B220990042C2A7A591019 /* WidgetSnapshot.swift */; };
 		F62C9836D209B52CCFBDBB00 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F6EE06007E6D7DDCC95B34EC /* WidgetKit.framework */; };
@@ -66,6 +69,8 @@
 		02D71B60DAC58FEAE12021DC /* LiveLyricsWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveLyricsWidgetBundle.swift; sourceTree = "<group>"; };
 		21993F332DD7724DE845DB5D /* LyricsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LyricsModel.swift; sourceTree = "<group>"; };
 		2576FC567AC686A6BB6B2CF9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		265E1331A96C2176903D9E7E /* ArtworkColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkColor.swift; sourceTree = "<group>"; };
+		26DF0A51F2DF09D47026B37D /* AppIntents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppIntents.framework; path = System/Library/Frameworks/AppIntents.framework; sourceTree = SDKROOT; };
 		27F138129608D83248912F5B /* ScrollingLyrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollingLyrics.swift; sourceTree = "<group>"; };
 		33BE8535DFE5D66E5BF87D92 /* LiveLyrics.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiveLyrics.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4FD59ACA49D97146361A6B58 /* AppleLyrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleLyrics.swift; sourceTree = "<group>"; };
@@ -97,6 +102,7 @@
 			files = (
 				0228EC69B08A1DE38958155A /* WidgetKit.framework in Frameworks */,
 				DBC6DE67EA3C09EF9E4B27EE /* SwiftUI.framework in Frameworks */,
+				3E3B7FBF2F58A1C3DFC53098 /* AppIntents.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -148,6 +154,7 @@
 			children = (
 				4FD59ACA49D97146361A6B58 /* AppleLyrics.swift */,
 				A4FECEB91700F759FD2B9603 /* AppModel.swift */,
+				265E1331A96C2176903D9E7E /* ArtworkColor.swift */,
 				5D073F4607DEB999947C790F /* Assets.xcassets */,
 				2576FC567AC686A6BB6B2CF9 /* Info.plist */,
 				ED6E41BC9F662F995CC40D30 /* LiveLyrics.entitlements */,
@@ -177,6 +184,7 @@
 		D882CFCC01AFA71F4C1D43E3 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				26DF0A51F2DF09D47026B37D /* AppIntents.framework */,
 				66204E81CD3BB77BC4F8695B /* AppKit.framework */,
 				720FCF9A3D7BBBCA89E7A5DA /* ScriptingBridge.framework */,
 				D2EC9D89CABF3EC1BEF53A1E /* SwiftUI.framework */,
@@ -306,6 +314,7 @@
 			files = (
 				7DBF76BEB56D3EA378136F8A /* AppModel.swift in Sources */,
 				719A5AD0357E59FC98B00487 /* AppleLyrics.swift in Sources */,
+				7CABCA0FD380580AC7FA52C0 /* ArtworkColor.swift in Sources */,
 				6056BFC366194E77720D1575 /* LiveLyricsApp.swift in Sources */,
 				E612816895782FE578C65655 /* LyricsClient.swift in Sources */,
 				04F42E606BC11AF5E8A0F63E /* LyricsModel.swift in Sources */,
@@ -322,10 +331,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				4912FF3A54C48A39170DAE5B /* AppleLyrics.swift in Sources */,
+				56D8311C110E94C99899FAD7 /* ArtworkColor.swift in Sources */,
 				97D4A3D7BBB61A7B637A75BD /* LyricsClient.swift in Sources */,
 				1728ADBB0C1138B898844D2B /* LyricsModel.swift in Sources */,
 				77BFF5FBFC6294C154408978 /* LyricsTests.swift in Sources */,
-				B8E41C72A90F4D6B91C3E7A2 /* ScrollingLyrics.swift in Sources */,
+				EBA3767FA42086CDC7B829DC /* ScrollingLyrics.swift in Sources */,
 				C3DB056498E0F82D94C9A2DF /* WidgetSnapshot.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

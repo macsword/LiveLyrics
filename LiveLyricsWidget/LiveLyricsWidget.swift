@@ -208,7 +208,7 @@ struct LiveLyricsWidget: Widget {
         StaticConfiguration(kind: WidgetStore.kind, provider: LyricsProvider()) { entry in
             LiveLyricsWidgetView(entry: entry)
                 .containerBackground(for: .widget) {
-                    Color(nsColor: .windowBackgroundColor)
+                    entry.frame.artworkBackground?.color ?? Color(nsColor: .windowBackgroundColor)
                 }
         }
         .configurationDisplayName("Live Lyrics")

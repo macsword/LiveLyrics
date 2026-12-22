@@ -101,6 +101,7 @@ targets:
       - path: LiveLyrics/LyricsClient.swift
       - path: LiveLyrics/AppleLyrics.swift
       - path: LiveLyrics/WidgetSnapshot.swift
+      - path: LiveLyrics/ArtworkColor.swift
       - path: LiveLyrics/ScrollingLyrics.swift
     settings:
       base:

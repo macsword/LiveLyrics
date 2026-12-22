@@ -1,8 +1,27 @@
 import Foundation
+import SwiftUI
 
 struct WidgetLyricLine: Codable, Equatable {
     var time: TimeInterval
     var text: String
+}
+
+struct ArtworkPalette: Codable, Equatable {
+    var red: Double
+    var green: Double
+    var blue: Double
+
+    var color: Color {
+        Color(red: red, green: green, blue: blue)
+    }
+
+    var luminance: Double {
+        0.2126 * red + 0.7152 * green + 0.0722 * blue
+    }
+
+    var prefersDark: Bool {
+        luminance < 0.55
+    }
 }
 
 /// Snapshot the menu bar app writes for the desktop widget.
@@ -10,6 +29,7 @@ struct WidgetSnapshot: Codable, Equatable {
     var title: String
     var subtitle: String
     var artworkJPEG: Data?
+    var artworkBackground: ArtworkPalette? = nil
     var lines: [WidgetLyricLine]
     var isSynced: Bool
     var note: String?
@@ -22,6 +42,7 @@ struct WidgetSnapshot: Codable, Equatable {
         title: "Nothing playing",
         subtitle: "Apple Music",
         artworkJPEG: nil,
+        artworkBackground: nil,
         lines: [],
         isSynced: false,
         note: "Play a song in Apple Music",
@@ -75,6 +96,7 @@ struct WidgetSnapshot: Codable, Equatable {
             current: current,
             next: next,
             artworkJPEG: artworkJPEG,
+            artworkBackground: artworkBackground,
             progress: fraction,
             timeLabel: Self.timestamp(position),
             showsLyrics: isSynced && index >= 0,
@@ -142,6 +164,7 @@ struct WidgetFrame: Equatable {
     var current: String
     var next: String
     var artworkJPEG: Data?
+    var artworkBackground: ArtworkPalette?
     var progress: Double
     var timeLabel: String
     var showsLyrics: Bool
