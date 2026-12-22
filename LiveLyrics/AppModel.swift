@@ -31,6 +31,12 @@ final class AppModel: ObservableObject {
             persistWidgetPreferences()
         }
     }
+    @Published var openWithMusic: Bool {
+        didSet {
+            UserDefaults.standard.set(openWithMusic, forKey: Keys.openWithMusic)
+            OpenWithMusic.setEnabled(openWithMusic)
+        }
+    }
 
     private let client = LyricsClient()
     private var timer: Timer?
@@ -47,6 +53,7 @@ final class AppModel: ObservableObject {
         static let scale = "textScale"
         static let spaces = "allSpaces"
         static let artwork = "showsArtwork"
+        static let openWithMusic = "openWithMusic"
     }
 
     init() {
@@ -55,10 +62,12 @@ final class AppModel: ObservableObject {
         textScale = Self.nearestTextScale(defaults.object(forKey: Keys.scale) as? Double ?? LyricTextScale.medium)
         allSpaces = defaults.object(forKey: Keys.spaces) as? Bool ?? true
         showsArtwork = defaults.object(forKey: Keys.artwork) as? Bool ?? true
+        openWithMusic = defaults.object(forKey: Keys.openWithMusic) as? Bool ?? false
     }
 
     func start() {
         persistWidgetPreferences()
+        OpenWithMusic.setEnabled(openWithMusic)
         permissionDenied = !MusicAutomation.ensurePermission()
         poll()
         timer?.invalidate()

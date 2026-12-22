@@ -167,6 +167,20 @@ final class LyricsTests: XCTestCase {
         return image
     }
 
+    func testOpenWithMusicAgentLaunchesThisAppWhenMusicStarts() {
+        let script = OpenWithMusic.scriptContents(bundleID: "com.macsword.livelyrics")
+        XCTAssertTrue(script.contains("pgrep -x Music"))
+        XCTAssertTrue(script.contains("open -b \"$APP_ID\""))
+        XCTAssertTrue(script.contains("com.macsword.livelyrics"))
+        XCTAssertTrue(script.contains("[ \"$was_running\" -eq 0 ]"))
+
+        let plist = OpenWithMusic.plistContents(scriptPath: "/tmp/open-with-music.sh")
+        XCTAssertTrue(plist.contains(OpenWithMusic.label))
+        XCTAssertTrue(plist.contains("/tmp/open-with-music.sh"))
+        XCTAssertTrue(plist.contains("<key>KeepAlive</key>"))
+        XCTAssertTrue(plist.contains("<true/>"))
+    }
+
     func testLongLyricLineWrapsInsteadOfStayingOnOneLine() {
         let line = "No one ever sees it, but it's all around"
         let wide = LyricTextMetrics.fit(line, desiredSize: 26, semibold: true, width: 600)

@@ -53,6 +53,8 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
         let spaces = add("All Desktops", #selector(toggleSpaces))
         spaces.state = model.allSpaces ? .on : .off
+        let openWith = add("Open with Music", #selector(toggleOpenWithMusic))
+        openWith.state = model.openWithMusic ? .on : .off
 
         if model.permissionDenied {
             menu.addItem(.separator())
@@ -87,6 +89,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     @objc private func previousTrack() { model.previous() }
     @objc private func restoreSize() { PanelController.shared.restoreDefaultSize() }
     @objc private func toggleSpaces() { model.allSpaces.toggle() }
+    @objc private func toggleOpenWithMusic() { model.openWithMusic.toggle() }
     @objc private func openSettings() { model.openAutomationSettings() }
     @objc private func quit() { NSApp.terminate(nil) }
 
