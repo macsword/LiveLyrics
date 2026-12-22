@@ -37,6 +37,17 @@ final class AppModel: ObservableObject {
             OpenWithMusic.setEnabled(openWithMusic)
         }
     }
+    @Published var lyricDelay: Double {
+        didSet {
+            let clamped = LyricDelay.clamp(lyricDelay)
+            if lyricDelay != clamped {
+                lyricDelay = clamped
+                return
+            }
+            UserDefaults.standard.set(lyricDelay, forKey: Keys.lyricDelay)
+            publishWidget(force: true)
+        }
+    }
 
     private let client = LyricsClient()
     private var timer: Timer?
@@ -54,6 +65,7 @@ final class AppModel: ObservableObject {
         static let spaces = "allSpaces"
         static let artwork = "showsArtwork"
         static let openWithMusic = "openWithMusic"
+        static let lyricDelay = "lyricDelay"
     }
 
     init() {
@@ -63,6 +75,11 @@ final class AppModel: ObservableObject {
         allSpaces = defaults.object(forKey: Keys.spaces) as? Bool ?? true
         showsArtwork = defaults.object(forKey: Keys.artwork) as? Bool ?? true
         openWithMusic = defaults.object(forKey: Keys.openWithMusic) as? Bool ?? false
+        lyricDelay = LyricDelay.clamp(defaults.object(forKey: Keys.lyricDelay) as? Double ?? LyricDelay.none)
+    }
+
+    func nudgeLyricDelay(_ delta: Double) {
+        lyricDelay = LyricDelay.clamp(lyricDelay + delta)
     }
 
     func start() {
@@ -238,7 +255,9 @@ final class AppModel: ObservableObject {
             if instrumental && document.lines.isEmpty {
                 note = "Instrumental"
             } else {
-                lines = document.lines.map { WidgetLyricLine(time: $0.time, text: $0.text) }
+                lines = document.lines.map {
+                    WidgetLyricLine(time: $0.time + lyricDelay, text: $0.text)
+                }
                 isSynced = document.isSynced
                 if !document.isSynced { note = "Not time-synced" }
             }
@@ -278,6 +297,7 @@ final class AppModel: ObservableObject {
             snapshot.isSynced ? "sync" : "plain",
             String(lineCount),
             String(format: "%.1f", first),
+            String(format: "%.2f", lyricDelay),
             snapshot.note ?? "",
             snapshot.artworkBackground.map { String(format: "%.2f,%.2f,%.2f", $0.red, $0.green, $0.blue) } ?? "",
         ].joined(separator: "|")

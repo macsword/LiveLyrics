@@ -42,6 +42,49 @@ final class LyricsTests: XCTestCase {
         XCTAssertEqual(plain.lineIndex(at: 10), -1)
     }
 
+    func testGlobalDelayShiftsTheActiveLyricLine() {
+        let document = LyricsParser.parseSynced("""
+        [00:10.00] First line
+        [00:15.00] Second line
+        """)
+        XCTAssertEqual(document.lineIndex(at: 15), 1)
+        XCTAssertEqual(document.lineIndex(at: LyricDelay.lyricTime(playback: 15, delay: 0.5)), 0)
+        XCTAssertEqual(document.lineIndex(at: LyricDelay.lyricTime(playback: 10.4, delay: 0.5)), -1)
+        XCTAssertEqual(document.lineIndex(at: LyricDelay.lyricTime(playback: 14.6, delay: -0.5)), 1)
+
+        XCTAssertEqual(LyricDelay.clamp(0.14), 0.1, accuracy: 0.001)
+        XCTAssertEqual(LyricDelay.clamp(12), LyricDelay.maximum)
+        XCTAssertEqual(LyricDelay.clamp(-12), LyricDelay.minimum)
+        XCTAssertEqual(LyricDelay.label(for: 0), "None")
+        XCTAssertEqual(LyricDelay.label(for: 0.5), "+0.5 s")
+        XCTAssertEqual(LyricDelay.label(for: -1), "-1.0 s")
+    }
+
+    func testWidgetTimelineHonorsBakedInLyricDelay() {
+        let start = Date(timeIntervalSince1970: 10_000)
+        let delay = 1.0
+        let snapshot = WidgetSnapshot(
+            title: "Song",
+            subtitle: "Artist",
+            artworkJPEG: nil,
+            lines: [
+                WidgetLyricLine(time: 5 + delay, text: "First"),
+                WidgetLyricLine(time: 12 + delay, text: "Second"),
+                WidgetLyricLine(time: 20 + delay, text: "Third"),
+            ],
+            isSynced: true,
+            note: nil,
+            position: 6,
+            capturedAt: start,
+            rate: 1,
+            duration: 30
+        )
+        let frames = snapshot.frames(startingAt: start)
+        XCTAssertEqual(frames.map(\.current), ["First", "Second", "Third"])
+        XCTAssertEqual(frames[1].date.timeIntervalSince(start), 7, accuracy: 0.01)
+        XCTAssertEqual(frames[2].date.timeIntervalSince(start), 15, accuracy: 0.01)
+    }
+
     func testClockHoldsWhilePausedAndAdvancesWhilePlaying() {
         let start = Date(timeIntervalSince1970: 1_000)
         let playing = PlaybackClock(position: 12, capturedAt: start, rate: 1)

@@ -51,6 +51,13 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         menu.addItem(size)
         add("Restore Size", #selector(restoreSize))
 
+        let delayTitle = abs(model.lyricDelay) < 0.05
+            ? "Lyric Delay"
+            : "Lyric Delay (\(LyricDelay.label(for: model.lyricDelay)))"
+        let delay = NSMenuItem(title: delayTitle, action: nil, keyEquivalent: "")
+        delay.submenu = delayMenu()
+        menu.addItem(delay)
+
         let spaces = add("All Desktops", #selector(toggleSpaces))
         spaces.state = model.allSpaces ? .on : .off
         let openWith = add("Open with Music", #selector(toggleOpenWithMusic))
@@ -82,6 +89,39 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         return item
     }
 
+    private func delayMenu() -> NSMenu {
+        let submenu = NSMenu()
+        let earlier = NSMenuItem(title: "Earlier", action: #selector(nudgeDelayEarlier), keyEquivalent: "")
+        earlier.target = self
+        earlier.isEnabled = model.lyricDelay > LyricDelay.minimum
+        submenu.addItem(earlier)
+        let later = NSMenuItem(title: "Later", action: #selector(nudgeDelayLater), keyEquivalent: "")
+        later.target = self
+        later.isEnabled = model.lyricDelay < LyricDelay.maximum
+        submenu.addItem(later)
+        submenu.addItem(.separator())
+
+        var presets = LyricDelay.presets
+        let current = LyricDelay.clamp(model.lyricDelay)
+        if !presets.contains(where: { abs($0 - current) < 0.001 }) {
+            presets.append(current)
+            presets.sort()
+        }
+        for value in presets {
+            let item = NSMenuItem(
+                title: LyricDelay.label(for: value),
+                action: #selector(setLyricDelay(_:)),
+                keyEquivalent: ""
+            )
+            item.target = self
+            item.representedObject = value
+            item.state = abs(current - value) < 0.001 ? .on : .off
+            item.isEnabled = true
+            submenu.addItem(item)
+        }
+        return submenu
+    }
+
     @objc private func togglePanel() { PanelController.shared.toggle() }
     @objc private func toggleArtwork() { model.showsArtwork.toggle() }
     @objc private func playPause() { model.playPause() }
@@ -97,6 +137,14 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         guard let scale = sender.representedObject as? Double else { return }
         model.textScale = scale
     }
+
+    @objc private func setLyricDelay(_ sender: NSMenuItem) {
+        guard let delay = sender.representedObject as? Double else { return }
+        model.lyricDelay = delay
+    }
+
+    @objc private func nudgeDelayEarlier() { model.nudgeLyricDelay(-LyricDelay.step) }
+    @objc private func nudgeDelayLater() { model.nudgeLyricDelay(LyricDelay.step) }
 }
 
 @main

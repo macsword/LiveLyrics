@@ -31,6 +31,11 @@ struct WidgetView: View {
             Button("Restore Size") {
                 PanelController.shared.restoreDefaultSize()
             }
+            Button("Lyrics Earlier") { model.nudgeLyricDelay(-LyricDelay.step) }
+            Button("Lyrics Later") { model.nudgeLyricDelay(LyricDelay.step) }
+            if abs(model.lyricDelay) >= 0.05 {
+                Button("Reset Lyric Delay") { model.lyricDelay = LyricDelay.none }
+            }
             Button("Quit Live Lyrics") { NSApp.terminate(nil) }
         }
     }
@@ -144,7 +149,7 @@ struct WidgetView: View {
             if instrumental && document.lines.isEmpty {
                 message("Instrumental")
             } else if document.isSynced {
-                syncedLyrics(document, at: time, now: now)
+                syncedLyrics(document, at: LyricDelay.lyricTime(playback: time, delay: model.lyricDelay), now: now)
             } else {
                 plainLyrics(document)
             }

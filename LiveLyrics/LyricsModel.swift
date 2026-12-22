@@ -44,6 +44,32 @@ struct PlaybackClock: Equatable {
     }
 }
 
+/// Seconds added to lyric timestamps so lines can wait for (or lead) the audio.
+/// Positive values show lyrics later; negative values show them earlier.
+enum LyricDelay {
+    static let none = 0.0
+    static let step = 0.1
+    static let minimum = -10.0
+    static let maximum = 10.0
+    static let presets: [Double] = [-2, -1, -0.5, 0, 0.5, 1, 2]
+
+    static func clamp(_ value: Double) -> Double {
+        let rounded = (value * 10).rounded() / 10
+        return min(maximum, max(minimum, rounded))
+    }
+
+    /// Playback time to use when choosing the current lyric line.
+    static func lyricTime(playback: TimeInterval, delay: TimeInterval) -> TimeInterval {
+        playback - delay
+    }
+
+    static func label(for delay: Double) -> String {
+        let value = clamp(delay)
+        if abs(value) < 0.05 { return "None" }
+        return String(format: "%+.1f s", value)
+    }
+}
+
 enum LyricsParser {
     /// Parses LRC text. Empty lyric lines are dropped so the previous line stays current through instrumental gaps.
     static func parseSynced(_ raw: String) -> LyricDocument {
